@@ -2,8 +2,9 @@
 
 > **这是 [xiangrikuibaize/dsh-tide-badge](https://github.com/xiangrikuibaize/dsh-tide-badge) v0.2.3 的非官方修改版，不是 npm 上的 `dsh-tide-badge`。**
 >
-> 改动只有一个主题：把「本次对话花费」从**余额差值法**换成**按会话 token 用量 × 官方价目表**（方案 A），
-> 修掉"账户级余额被记到单个对话头上"的串账问题。峰谷、节假日、余额取数那部分逻辑与上游一致。
+> 主要改动：把「本次对话花费」从**余额差值法**换成**按会话 token 用量 × 官方价目表**（方案 A），
+> 修掉"账户级余额被记到单个对话头上"的串账问题；0.3.2 起药丸的字号 / 行高也对齐了 DSH 原生统计药丸。
+> 峰谷、节假日、余额取数那部分逻辑与上游一致。
 >
 > | | |
 > |---|---|
@@ -52,6 +53,7 @@ dsh plugin --profile <你的 profile，如 desktop> add ./dsh-tide-badge
 | 面板 | 时段 / 倒计时 / 余额 | 增加「本次花费」+ 未命中 / 缓存命中 / 缓存写入 / 输出四行用量，脚注两行：当前档位单价、档位与口径 |
 | 子代理 | 未说明 | 脚注写明"不含子代理会话" |
 | `anySessionRunning()` | 读 `snap.sessions`（新版 DSH 恒为空 → 保护失效） | 读 `snap.byId[id].running` |
+| 统计行排版（0.3.2） | `font: inherit`，跟着正文用 14px，比旁边的原生药丸大一号 | 与原生 `StatsPills` 同字号 / 行高（默认 12px / 20px），随界面字号设置缩放；字体族仍继承 DSH 主题字体 |
 
 新增文件：`lib/pricing.mjs`、`lib/pricing.test.mjs`、`tools/client-smoke.mjs`、`tools/session-cost.mjs`、`CHANGELOG.md`。
 修改文件：`client.template.js`、`lib/build.mjs`、`lib/client.js`（构建产物）、`package.json`、`README.md`。
@@ -92,6 +94,7 @@ git log --oneline v0.2.3..upstream/main   # 看看上游之后改了什么
 ```
 
 - **账户余额**与**本次对话花费**都常显在药丸上，不必点开。（花费为淡色，余额为主色。）
+- **排版与原生统计药丸一致**：字号 `calc(var(--dsh-content-font-size-secondary, 13px) - 1px)`、行高 `calc(20px + var(--dsh-content-font-delta-secondary, 0px))`，字体族继承 DSH 主题的界面字体（含自定义字体设置）
 - **峰价 · 2h13m** / **谷价 · 45m**，圆点颜色：峰价橙色、谷价绿色
 - 点击展开面板：计费时段（含"法定节假日"/"周末"标记）、下次切换、北京时间、**本次花费与逐桶用量**、账户余额（余额/赠送/充值明细）、当前档位单价与口径
 - 面板脚注只列**当前档位**的三个单价（谷价时是 `未命中 1 · 缓存命中 0.02 · 输出 4`），换档即整行替换，不再给"谷→峰"区间
@@ -214,7 +217,7 @@ lib/
   season.mjs          峰谷判定、下一次切换、文案与颜色（两端共用）
   season.test.mjs     峰谷/节假日单元测试（29 项）
   pricing.mjs         价目表 + 逐桶计价 + 账本推进规则（唯一「钱」定义）
-  pricing.test.mjs    价目表与记账规则单元测试（22 项）
+  pricing.test.mjs    价目表与记账规则单元测试（24 项）
   index.js            宿主半边：/plugins/tide-badge/state 只读路由
   build.mjs           把 season/holidays/pricing 内联进客户端
   client.js           由 build.mjs 生成，勿手改
@@ -241,7 +244,7 @@ tools/
 
 ```bash
 npm run build       # 改完 season/holidays/pricing 后重新内联客户端
-npm test            # 峰谷 + 价目表单元测试（51 项）
+npm test            # 峰谷 + 价目表单元测试（53 项）
 npm run test:client # 无头跑真实 client.js（挂载/切会话/记账/面板，9 项）
 npm run check       # build + 语法校验 + 全部测试
 ```
