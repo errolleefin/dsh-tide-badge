@@ -3,6 +3,16 @@
 本仓库是 [`xiangrikuibaize/dsh-tide-badge`](https://github.com/xiangrikuibaize/dsh-tide-badge) 的修改版，
 版本号在本仓库内独立递增；`0.2.3` 对应上游的最后一个导入版本。
 
+## 0.3.2 — 2026-12-17
+
+统计行里的字跟原生药丸不统一：插件原样继承 composer dock 的正文 14px，而原生统计药丸
+（轮次 / 缓存命中）是 12px，并随界面字号设置缩放。
+
+- `.dsh-tide-badge` 的字号与行高改用原生 `StatsPills.module.css` 的同一套公式：
+  `font-size: calc(var(--dsh-content-font-size-secondary, 13px) - 1px)`、
+  `line-height: calc(20px + var(--dsh-content-font-delta-secondary, 0px))`。
+- 字体族仍为 `font: inherit`，跟随 DSH 主题里的界面字体设置，不另设字体。
+
 ## 0.3.1 — 2026-10-30
 
 面板脚注的价目行改为**只显示当前档位**的单价，并拆成两行。

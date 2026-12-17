@@ -8,7 +8,7 @@
 > | | |
 > |---|---|
 > | 基于上游 | [`xiangrikuibaize/dsh-tide-badge`](https://github.com/xiangrikuibaize/dsh-tide-badge) **v0.2.3**（本仓库第一个 commit 是它的原样导入，可 `git diff v0.2.3..v0.3.0` 逐行看改动） |
-> | 本仓库版本 | **0.3.1** |
+> | 本仓库版本 | **0.3.2** |
 > | 包名 | 仍是 `dsh-tide-badge`（同名可直接替换上游版本） |
 > | 许可 | MIT，版权归原项目与贡献者；修改部分同样以 MIT 发布 |
 > | 差异说明 | [CHANGELOG.md](CHANGELOG.md) |
